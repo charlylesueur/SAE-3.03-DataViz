@@ -82,7 +82,7 @@ if (graph1) {
     const classes = m === null ? 'barre--inconnu' : `barre--${statut(m)}${m / yMax > 0.6 ? ' barre--haute' : ''}`;
 
     return `
-      <a class="barre ${classes}" href="${lienFiche(film)}" ${m === null ? '' : `style="--h: ${pos(m)}"`} aria-label="${esc(label)}">
+      <a class="barre ${classes}" href="${lienFiche(film)}" ${m === null ? '' : `style="--h: ${pos(m)}; --f: ${(m / yMax).toFixed(4)}"`} aria-label="${esc(label)}">
         ${m === null ? '<span class="barre__inconnu" aria-hidden="true">?</span>' : ''}
         <span class="barre__info" aria-hidden="true">
           <span class="barre__info-haut">
@@ -106,7 +106,6 @@ if (graph1) {
         <li><span class="graph__pastille graph__pastille--pas-rentable"></span>Pas rentable (&lt; x2,5)</li>
         <li><span class="graph__pastille graph__pastille--faible"></span>Rentabilité faible (x2,5 à x3)</li>
         <li><span class="graph__pastille graph__pastille--elevee"></span>Rentabilité élevée (≥ x3)</li>
-        <li><span class="graph__pastille graph__pastille--inconnu"></span>Budget non renseigné</li>
       </ul>
     </div>
     <div class="graph__scroll">
@@ -114,10 +113,10 @@ if (graph1) {
         <div class="graph__corps">
           <div class="graph__plot">
             <div class="graph__axe" aria-hidden="true"></div>
-            ${graduations.map((v) => `<span class="graph__tick${v === SEUIL_RENTABILITE ? ' graph__tick--seuil' : ''}" style="--pos: ${pos(v)}" aria-hidden="true">x${String(v).replace('.', ',')}</span>`).join('')}
-            <div class="graph__seuil" style="--pos: ${pos(SEUIL_RENTABILITE)}" aria-hidden="true"></div>
+            ${graduations.map((v) => `<span class="graph__tick${v === SEUIL_RENTABILITE ? ' graph__tick--seuil' : ''}" style="--pos: ${pos(v)}; --f: ${(v / yMax).toFixed(4)}" aria-hidden="true">x${String(v).replace('.', ',')}</span>`).join('')}
+            <div class="graph__seuil" style="--pos: ${pos(SEUIL_RENTABILITE)}; --f: ${(SEUIL_RENTABILITE / yMax).toFixed(4)}" aria-hidden="true"></div>
             <ol class="graph__slots" aria-labelledby="graph1-titre">
-              ${[...annees.values()].map((films) => `<li class="graph__slot"><div class="graph__barres">${films.map(barre).join('')}</div></li>`).join('')}
+              ${[...annees.values()].map((films) => `<li class="graph__slot"><span class="graph__annee-lat" aria-hidden="true">${films[0].annee}</span><div class="graph__barres">${films.map(barre).join('')}</div></li>`).join('')}
             </ol>
           </div>
           <div class="graph__annees" aria-hidden="true">
@@ -163,7 +162,7 @@ if (fiche) {
   document.title = `${film.titre} · Les films Pixar sont-ils rentables ?`;
 
   fiche.innerHTML = `
-    <a class="fiche__retour" href="catalogue.html">Revenir au choix des films →</a>
+    <a class="fiche__retour" href="catalogue.html"><span class="fiche__retour-fleche" aria-hidden="true">←</span>Revenir au choix des films</a>
     <div class="fiche__grille">
       <div class="fiche__affiche">${affiche(film, false)}</div>
 
@@ -221,6 +220,31 @@ if (constats) {
     <li><strong>Plus faible multiplicateur :</strong> ${esc(plusFaible.titre)} (${plusFaible.annee}), ${fois(multiplicateur(plusFaible))}.</li>
     <li><strong>${sousSeuil.length} film${sousSeuil.length > 1 ? 's' : ''} sous le seuil estimé de x2,5 :</strong> ${esc(sousSeuil.join(', ') || 'aucun')}.</li>
     ${sansBudget.length ? `<li><strong>Budget non renseigné :</strong> ${esc(sansBudget.join(', '))}. Leur multiplicateur n'est pas calculé.</li>` : ''}`;
+}
+
+/* ---------- Menu burger (mobile) : le bouton est ajouté ici, le HTML reste identique sur toutes les pages ---------- */
+const entete = document.querySelector('.entete');
+const navPrincipale = entete && entete.querySelector('.navbar');
+if (entete && navPrincipale) {
+  navPrincipale.id = 'menu-principal';
+  const burger = document.createElement('button');
+  burger.className = 'burger';
+  burger.type = 'button';
+  burger.setAttribute('aria-label', 'Ouvrir le menu');
+  burger.setAttribute('aria-controls', 'menu-principal');
+  burger.setAttribute('aria-expanded', 'false');
+  burger.innerHTML = '<span></span><span></span><span></span>';
+  entete.appendChild(burger);
+  entete.classList.add('entete--menu');
+
+  const basculer = (ouvert) => {
+    entete.classList.toggle('entete--ouvert', ouvert);
+    burger.setAttribute('aria-expanded', String(ouvert));
+    burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+
+  burger.addEventListener('click', () => basculer(!entete.classList.contains('entete--ouvert')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') basculer(false); });
 }
 
 /* ---------- Carrousels : chaque flèche avance ou recule d'une carte ---------- */

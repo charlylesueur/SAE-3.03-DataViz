@@ -1,0 +1,347 @@
+/* responsive.css : adaptations tablette (jusqu'à 1024 px) et mobile (jusqu'à 600 px),
+   d'après la maquette Figma (Page 1 Tablette et Page 1 Mobile).
+   Chargé APRÈS style.css : ses règles complètent ou remplacent celles de style.css.
+   Les mêmes principes s'appliquent aux autres pages. */
+
+/* ---------- Éléments créés pour le responsive (cachés sur ordinateur) ---------- */
+.burger { display: none; }          /* bouton du menu mobile, ajouté par script.js */
+.graph__annee-lat { display: none; } /* année affichée sur la pellicule du graphique horizontal */
+
+/* ---------- Fiche film : le graphique budget / box-office prend la hauteur de l'affiche ---------- */
+.graph2 {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.graph2__plot {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 150px;
+}
+
+/* Quand le graphique passe sous l'affiche, il retrouve une hauteur fixe */
+@media (max-width: 1200px) {
+  .graph2 { align-self: start; }
+  .graph2__plot { flex: none; height: 260px; }
+}
+
+/* ============================================================
+   TABLETTE ET MOBILE (jusqu'à 1024 px)
+   Le graphique 1 devient horizontal : une année par ligne,
+   les années sont lues sur une pellicule noire à gauche.
+   ============================================================ */
+@media (max-width: 1024px) {
+  .graph {
+    --strip: 52px;     /* largeur de la pellicule des années */
+    --fin: 26%;        /* espace libre à droite (laisse la place à la vignette) */
+    --row: 64px;       /* hauteur minimale d'une ligne (une année) */
+    --barre-t: 28px;   /* épaisseur d'une barre */
+    margin-top: 32px;
+  }
+
+  /* Légende d'abord, puis le titre de l'axe juste au-dessus du graphique */
+  .graph__entete {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 28px;
+    padding-left: 0;
+  }
+
+  .graph__axe-titre {
+    text-align: center;
+    font-size: 20px;
+  }
+
+  .graph__legende {
+    gap: 12px 40px;
+    font-size: 18px;
+  }
+
+  /* Plus de défilement latéral : le graphique tient dans la largeur */
+  .graph__scroll {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  .graph__defil { min-width: 0; }
+  .graph__corps { padding-left: 0; }
+
+  /* Zone du graphique : une bande en haut pour l'axe, puis les lignes */
+  .graph__plot {
+    height: auto;
+    margin-top: 8px;
+    padding-top: 56px;
+  }
+
+  /* Axe horizontal avec flèche vers la droite */
+  .graph__axe {
+    top: 34px;
+    bottom: auto;
+    left: var(--strip);
+    right: var(--fin);
+    border-left: 0;
+    border-top: 3px solid var(--g-axe);
+  }
+
+  .graph__axe::before {
+    top: -10px;
+    left: auto;
+    right: -12px;
+    border: 9px solid transparent;
+    border-right: 0;
+    border-left: 14px solid var(--g-axe);
+  }
+
+  /* Graduations en haut, placées avec --f (valeur / maximum) */
+  .graph__tick {
+    top: 0;
+    bottom: auto;
+    left: calc(var(--strip) + (100% - var(--strip) - var(--fin)) * var(--f));
+    width: auto;
+    transform: translateX(-50%);
+    text-align: center;
+    font-size: 17px;
+  }
+
+  /* Seuil x2,5 : trait vertical pointillé */
+  .graph__seuil {
+    top: 34px;
+    bottom: 0;
+    left: calc(var(--strip) + (100% - var(--strip) - var(--fin)) * var(--f));
+    right: auto;
+    border-top: 0;
+    border-left: 2px dashed var(--g-seuil);
+  }
+
+  /* Les années sont maintenant sur la pellicule de chaque ligne */
+  .graph__annees { display: none; }
+
+  .graph__slots {
+    position: static;
+    display: block;
+  }
+
+  .graph__slot {
+    display: flex;
+    align-items: stretch;
+    flex: none;
+    min-height: var(--row);
+  }
+
+  .graph__annee-lat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 var(--strip);
+    width: var(--strip);
+    border-right: 3px dotted #fff;
+    border-left: 3px dotted #fff;
+    background: #000;
+    color: #fff;
+    font-size: 16px;
+    writing-mode: vertical-rl;
+  }
+
+  /* Barres de l'année : empilées, alignées à gauche, longueur = multiplicateur */
+  .graph__barres {
+    position: static;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 4px;
+    margin-right: var(--fin);
+    padding: 6px 0;
+    transform: none;
+  }
+
+  .barre {
+    width: calc(var(--f) * 100%);
+    height: var(--barre-t);
+  }
+
+  /* Vignette : cachée par défaut (écrans tactiles : toucher une barre ouvre la fiche) */
+  .barre__info { display: none; }
+
+  /* ---------- Carrousel : on fait glisser les cartes, sans flèches ---------- */
+  .carrousel {
+    --visibles: 3.6;
+    --espace: 20px;
+  }
+}
+
+/* Vignette au survol, seulement avec une souris : à droite de la barre */
+@media (max-width: 1024px) and (hover: hover) {
+  .barre__info { display: block; }
+
+  .barre .barre__info,
+  .barre--haute .barre__info {
+    top: 50%;
+    bottom: auto;
+    left: calc(100% + 14px);
+    transform: translate(8px, -50%);
+  }
+
+  /* Barres longues : la vignette s'ouvre sur la barre pour ne pas sortir de l'écran */
+  .barre--haute .barre__info {
+    left: auto;
+    right: 14px;
+  }
+
+  .barre:hover .barre__info,
+  .barre:focus-visible .barre__info {
+    transform: translate(0, -50%);
+  }
+}
+
+/* ============================================================
+   PETITE TABLETTE (601 à 900 px)
+   ============================================================ */
+@media (max-width: 900px) {
+  .carrousel {
+    --visibles: 3.2;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .carrousel__fleche { display: none; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  /* « À propos » : le texte et l'image restent côte à côte comme sur la maquette */
+  .grille-deux {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+/* ============================================================
+   MOBILE (jusqu'à 600 px)
+   ============================================================ */
+@media (max-width: 600px) {
+  /* En-tête : logo à gauche, bouton burger à droite */
+  .entete {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding-block: 8px;
+  }
+
+  .entete__marque { gap: 14px; }
+  .entete__marque img { width: 44px; }
+  .entete__titre { font-size: 28px; }
+
+  .entete--menu .burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .burger span {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--jaune);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  /* Le burger devient une croix quand le menu est ouvert */
+  .entete--ouvert .burger span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+  .entete--ouvert .burger span:nth-child(2) { opacity: 0; }
+  .entete--ouvert .burger span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
+
+  /* Menu déroulant sous l'en-tête (sans JavaScript, le menu reste visible sous le logo) */
+  .entete--menu .navbar {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding: 8px var(--gutter) 20px;
+    background: var(--nuit);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .entete--ouvert .navbar { display: block; }
+  .entete--menu .navbar ul { flex-direction: column; gap: 10px; }
+  .entete--menu .navbar a { padding: 12px 16px; font-size: 15px; }
+
+  /* Hero : titre en bas à gauche, voile plus sombre pour la lisibilité */
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 303px;
+  }
+
+  .hero::after {
+    background: linear-gradient(180deg, rgba(20, 26, 50, 0) 25%, rgba(20, 26, 50, 0.8) 100%);
+  }
+
+  .hero__contenu { padding: 0 var(--gutter) 22px; }
+  .hero h1 { font-size: 26px; }
+  .hero p { margin-top: 8px; font-size: 14px; }
+
+  /* Sections et titres plus compacts */
+  .section { padding-block: 40px; }
+  .titre { font-size: 22px; }
+  .titre--grand { font-size: 34px; }
+  .sous-titre { font-size: 14px; }
+
+  /* Graphique 1 : légende en colonne, pellicule et barres plus fines */
+  .graph {
+    --strip: 30px;
+    --fin: 28px;
+    --row: 40px;
+    --barre-t: 18px;
+  }
+
+  .graph__legende {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .graph__pastille {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .graph__entete { gap: 36px; }
+  .graph__axe-titre { font-size: 17px; }
+  .graph__tick { font-size: 12px; }
+  .graph__annee-lat { font-size: 13px; }
+  .graph__barres { padding: 4px 0; }
+  .graph__note { font-size: 13px; }
+
+  /* Carrousel : 2,4 cartes visibles */
+  .carrousel {
+    --visibles: 2.4;
+    --espace: 12px;
+    margin-top: 28px;
+  }
+
+  /* « À propos » : texte puis image pleine largeur */
+  .zone-image { height: 130px; }
+
+  /* Pied de page : liens sur deux colonnes */
+  .pied__liens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    width: 100%;
+  }
+
+  .pied a { font-size: 16px; }
+}

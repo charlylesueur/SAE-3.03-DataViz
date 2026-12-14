@@ -7,8 +7,9 @@
   <meta name="description" content="Méthodologie, sources et grands constats de la datavisualisation sur la rentabilité des films Pixar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&family=Cinzel:wght@700&family=Inter:wght@400;700&family=Stoke:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anonymous+Pro:wght@700&family=Cinzel:wght@700&family=Inter:wght@400;700&family=Stoke:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
 </head>
 <body id="haut">
 
@@ -79,7 +80,7 @@
       <div class="texte-clair">
         <h2 class="titre">Comment lire les données&nbsp;?</h2>
         <p>Le <strong>multiplicateur</strong> divise le box-office mondial par le budget de production. Le <strong>seuil de rentabilité estimé</strong> vaut 2,5 fois le budget : il tient compte, de façon simplifiée, du marketing et de la part des recettes conservée par les salles.</p>
-        <p>C'est une convention de comparaison entre les films, pas un bénéfice net ni une rentabilité comptable. Les montants sont nominaux (dollars de l'année de sortie), sans correction de l'inflation. Quand le budget n'est pas publié, il est indiqué « Budget non renseigné » et aucun multiplicateur n'est calculé.</p>
+        <p>C'est une convention de comparaison entre les films, pas un bénéfice net ni une rentabilité comptable. Les montants sont nominaux (dollars de l'année de sortie), sans correction de l'inflation.</p>
 
         <div class="sources">
           <strong>Sources de référence</strong>
@@ -95,7 +96,6 @@
           <li><span class="graph__pastille graph__pastille--pas-rentable"></span>Moins de x2,5 : seuil estimé non atteint</li>
           <li><span class="graph__pastille graph__pastille--faible"></span>De x2,5 à moins de x3 : seuil atteint, rentabilité faible</li>
           <li><span class="graph__pastille graph__pastille--elevee"></span>x3 et plus : rentabilité élevée</li>
-          <li><span class="graph__pastille graph__pastille--inconnu"></span>Budget non renseigné</li>
         </ul>
       </div>
     </div>

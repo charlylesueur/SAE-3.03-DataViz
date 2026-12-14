@@ -24,13 +24,13 @@
   --g-box: #c0e2ff;
 
   /* Typographie (Google Fonts, chargées dans le <head> de chaque page) :
-     - titres : Inter 700, serré ;
-     - texte courant : Inter 400 ;
-     - accent (hero, navigation, boutons, étiquettes) : Anonymous Pro 700, en capitales ;
+     - titres : Alfa Slab One (une seule graisse, 400, accents français compris) ;
+     - texte courant : Inter 400 / 700 ;
+     - accent (navigation, boutons, étiquettes) : Anonymous Pro 700, en capitales ;
      - graphiques : Stoke ;
      - logo « PIXAR » : Cinzel 700.
      Chaque police a des polices de secours proches si Google Fonts ne charge pas. */
-  --font-titre: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-titre: 'Alfa Slab One', Georgia, 'Times New Roman', serif;
   --font-texte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-accent: 'Anonymous Pro', 'Courier New', ui-monospace, monospace;
   --font-graph: 'Stoke', Georgia, 'Times New Roman', serif;
@@ -63,9 +63,9 @@ h1, h2, p, dl, dd, figure { margin: 0; }
 h1,
 h2 {
   font-family: var(--font-titre);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 a:focus-visible,
@@ -164,10 +164,10 @@ button:focus-visible {
 .section--nuit { background: var(--nuit); color: #fff; }
 
 .titre {
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(28px, 2.7vw, 52px);
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 .titre--grand { font-size: clamp(40px, 4vw, 76px); }
@@ -257,7 +257,7 @@ button:focus-visible {
 }
 
 .hero h1 {
-  font-family: var(--font-accent);
+  font-family: var(--font-titre);
   font-size: clamp(34px, 4vw, 76px);
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -690,14 +690,47 @@ button:focus-visible {
   background: var(--vert);
 }
 
+/* Bouton « Revenir au choix des films » : pastille bleu nuit avec une flèche jaune */
 .fiche__retour {
-  display: inline-block;
-  font-family: var(--font-graph);
-  font-size: clamp(17px, 1.3vw, 25px);
-  color: var(--noir);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 24px 8px 8px;
+  border-radius: 999px;
+  background: var(--nuit);
+  color: #fff;
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: clamp(14px, 1.05vw, 19px);
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-.fiche__retour:hover { color: var(--nuit); }
+.fiche__retour-fleche {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--jaune);
+  color: var(--nuit);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.fiche__retour:hover {
+  transform: translateY(-2px);
+  background: var(--jaune);
+  color: var(--nuit);
+}
+
+.fiche__retour:hover .fiche__retour-fleche {
+  transform: translateX(-3px);
+  background: #fff;
+}
 
 .fiche__grille {
   display: grid;
@@ -725,7 +758,7 @@ button:focus-visible {
 .fiche__titre {
   font-size: clamp(40px, 4.4vw, 84px);
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 
 .fiche__accroche {
